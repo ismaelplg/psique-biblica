@@ -22,7 +22,34 @@ const faqs = [
   ['¿Lo que hablamos es confidencial?', 'Sí. Lo que se habla en sesión no se comparte con nadie, salvo en situaciones de riesgo grave para tu vida o la de otra persona, o cuando tú solicites involucrar a tu pastor o alguien más. Antes de iniciar tu proceso se te pedirá llenar un expediente y leer nuestros <a href="#" style="text-decoration: underline;">términos y condiciones</a>.'],
 ];
 
-const areas = ['Problemas matrimoniales', 'Infidelidad', 'Inmoralidad sexual', 'Pornografía', 'Depresión', 'Ansiedad', 'Adicciones', 'Duelo', 'Crianza', 'Culpa y vergüenza', 'Ira', 'Temor', 'Sufrimiento', 'Apatía espiritual', 'Malos hábitos y patrones destructivos', 'Entre otros desórdenes del corazón'];
+// ponytail: simple line icons (24x24 SVG paths), one per area; areaGroups below sets the order
+const areaIcons: Record<string, string> = {
+ 'Problemas matrimoniales': '<circle cx="9" cy="13" r="5"/><circle cx="15" cy="13" r="5"/><path d="M10 4h4l-2 3z"/>',
+ 'Problemas familiares': '<path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/><circle cx="10" cy="14" r="1.5"/><circle cx="14.5" cy="15" r="1"/><path d="M8 20v-2.5a2 2 0 0 1 4 0V20M13 20v-2a1.5 1.5 0 0 1 3 0v2"/>',
+ 'Infertilidad': '<path d="M12 21v-9"/><path d="M12 12C12 8 9 6 5 6c0 4 3 6 7 6z"/><path d="M12 14c0-3 2-5 6-5 0 3-2 5-6 5z"/>',
+ 'Infidelidad': '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M12 7.5l-1.5 4 3 1.5-1.5 4"/>',
+ 'Inmoralidad sexual': '<path d="M12 3l7 3v6c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6z"/><path d="M12 8v5M12 16h.01"/>',
+ 'Pornografía': '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4M5 5l14 10"/>',
+ 'Depresión': '<path d="M7 15a4 4 0 0 1-.5-8A5 5 0 0 1 16 7a3.5 3.5 0 0 1 1 8z"/><path d="M8 18v2M12 18v3M16 18v2"/>',
+ 'Ansiedad': '<path d="M2 12h4l2-5 3 10 3-8 2 3h6"/>',
+ 'Adicciones': '<rect x="2.5" y="9" width="10" height="6" rx="3"/><rect x="11.5" y="9" width="10" height="6" rx="3"/>',
+ 'Duelo': '<path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/>',
+ 'Crianza': '<circle cx="8" cy="6" r="2.5"/><path d="M4 21v-6a4 4 0 0 1 8 0v6"/><circle cx="17" cy="11" r="2"/><path d="M14 21v-3a3 3 0 0 1 6 0v3"/>',
+ 'Culpa y vergüenza': '<path d="M6 21l1-9h10l1 9z"/><path d="M9 12a3 3 0 0 1 6 0"/>',
+ 'Ira': '<path d="M12 3c1 4 5 6 5 11a5 5 0 0 1-10 0c0-2 1-3 2-4 0 2 1 3 2 3 0-4-1-6 1-10z"/>',
+ 'Temor': '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>',
+ 'Sufrimiento': '<path d="M7 15a4 4 0 0 1-.5-8A5 5 0 0 1 16 7a3.5 3.5 0 0 1 1 8z"/><path d="M12 13l-2 4h3l-2 4"/>',
+ 'Apatía espiritual': '<rect x="3" y="8" width="16" height="8" rx="2"/><path d="M21 11v2M6 11v2"/>',
+ 'Malos hábitos y patrones destructivos': '<path d="M4 12a8 8 0 0 1 14-5l2 2M20 12a8 8 0 0 1-14 5l-2-2"/><path d="M20 4v5h-5M4 20v-5h5"/>',
+ 'Entre otros desórdenes del corazón': '<path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.5A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/><path d="M12 10v5M9.5 12.5h5"/>',
+};
+const focusAreas: [string, string?][] = [['Problemas matrimoniales'], ['Infidelidad'], ['Pornografía', 'Individual y en el matrimonio']];
+const areaGroups: [string, string[]][] = [
+ ['Relaciones', ['Problemas familiares', 'Infertilidad', 'Crianza']],
+ ['Emociones', ['Depresión', 'Ansiedad', 'Temor', 'Ira', 'Culpa y vergüenza']],
+ ['Pureza y hábitos', ['Inmoralidad sexual', 'Adicciones', 'Malos hábitos y patrones destructivos']],
+ ['Pérdida y fe', ['Duelo', 'Sufrimiento', 'Apatía espiritual', 'Entre otros desórdenes del corazón']],
+];
 
 const comparison = [
   ['Autoridad', 'La Biblia como Palabra suficiente de Dios', 'Teorías, investigaciones y modelos terapéuticos'],
@@ -71,6 +98,7 @@ const jsonLd = [
         <p class="eyebrow">Consejería bíblica en español · Estados Unidos y México</p>
         <h1>Consejería centrada en la Palabra de Dios</h1>
         <p class="lead" style="margin-top: 20px;">Sesiones online por Google Meet para personas individuales, parejas y familias que buscan respuestas bíblicas ante la ansiedad, la depresión, los conflictos matrimoniales, la infidelidad, la pornografía, las adicciones y distintas luchas del corazón.</p>
+        <p class="hero-focus"><span class="pill">Enfoque principal</span>Problemas matrimoniales, infidelidad y pornografía</p>
         <div class="hero-cta" style="margin-top: 28px;">
           <a class="btn btn-primary" href={site.booking} target="_blank" rel="noopener">Agendar primera sesión</a>
           <a class="btn btn-ghost btn-arrow" href="#proceso">Ver cómo funciona</a>
@@ -141,12 +169,30 @@ const jsonLd = [
   </section>
 
   <section class="section">
-    <div class="container grid-1-2">
-      <div>
-        <p class="eyebrow">Áreas de trabajo</p>
-        <h2>Algunas de las luchas que podemos abordar</h2>
+    <div class="container">
+      <p class="eyebrow">Áreas de trabajo</p>
+      <h2 style="margin-bottom: 40px;">Algunas de las luchas que podemos abordar</h2>
+      <div class="card focus-card">
+        <div class="stack">
+          <p class="eyebrow" style="margin: 0;">Enfoque principal</p>
+          <h3>Matrimonios en crisis y lucha con la pornografía</h3>
+          <p style="margin: 0; color: var(--muted);">La mayor parte de nuestro trabajo es con matrimonios que enfrentan conflictos o una infidelidad. También acompañamos la lucha con la pornografía, tanto de manera individual como cuando afecta al matrimonio, con la esperanza de que Dios restaura.</p>
+          <div><a class="btn btn-primary" href={site.booking} target="_blank" rel="noopener">Agendar sesión</a></div>
+        </div>
+        <ul class="focus-list">
+          {focusAreas.map(([area, note]) => <li><span class="focus-icon"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={areaIcons[area]} /></span><span>{area}{note && <small class="focus-note">{note}</small>}</span></li>)}
+        </ul>
       </div>
-      <div class="tags">{areas.map((a) => <span class="tag">{a}</span>)}</div>
+      <h3 style="margin: var(--gap-xl) 0 var(--gap-md);">También acompañamos en</h3>
+      <div class="areas-groups">
+        {areaGroups.map(([group, list], i) => (
+          <div>
+            <p class="meta" style="color: var(--accent);">0{i + 1}</p>
+            <h3>{group}</h3>
+            <ul>{list.map((area) => <li><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={areaIcons[area]} /><span>{area}</span></li>)}</ul>
+          </div>
+        ))}
+      </div>
     </div>
   </section>
 
