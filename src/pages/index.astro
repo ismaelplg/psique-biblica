@@ -3,6 +3,12 @@ import Base from '../layouts/Base.astro';
 import { Image } from 'astro:assets';
 import profile from '../assets/profile.jpeg';
 import acbc from '../assets/acbc.jpg';
+import alondra from '../assets/testimonios/alondra-rojas.jpeg';
+import jonathan from '../assets/testimonios/jonathan-salinas.jpeg';
+import norbertoLeybis from '../assets/testimonios/norberto-leybis.jpeg';
+import oralia from '../assets/testimonios/oralia-buendia.jpeg';
+import diego from '../assets/testimonios/diego-salcedo.jpeg';
+import alonso from '../assets/testimonios/alonso-morales.jpeg';
 import { site } from '../site.config';
 
 const askAbout = (service: string) => `${site.whatsapp}?text=${encodeURIComponent(`Hola, me gustaría recibir información sobre la ${service}.`)}`;
@@ -26,10 +32,15 @@ const comparison = [
   ['Iglesia', 'Puede formar parte activa del proceso de cuidado', 'Generalmente permanece fuera del proceso terapéutico'],
 ];
 
-const testimonials = [
-  ['La consejería bíblica <mark>me ha apuntado a Cristo</mark> en todas las conversaciones, me ha brindado el espacio seguro para <mark>conocer a Dios</mark> y buscar incansablemente <mark>la Verdad</mark>. Sigo en el proceso; la invitación es para todos los que están <mark>cansados y cargados</mark>. Sin duda lo recomiendo.', 'Mere Ramírez'],
-  ['Le agradezco al pastor Mario por el tiempo que ha tenido conmigo y por llevarme a <mark>meditar algunos pasajes de las Escrituras</mark> que <mark>me han fortalecido</mark>.', 'Bryan Medina'],
-  ['Tomar consejería bíblica ha sido una experiencia muy agradable, enriquecedora y reveladora, ya que me ha ayudado mucho a fortalecer <mark>mi identidad en Dios</mark> y a ser más consciente de <mark>todas las bendiciones que Dios me ha dado</mark>.', 'Oralia Buendía'],
+// ponytail: photo is optional; without it the initials show (for people who prefer privacy)
+const testimonials: [string, string, ImageMetadata?][] = [
+  ['Tomar consejería bíblica ha sido una experiencia muy agradable, enriquecedora y reveladora, ya que me ha ayudado mucho a fortalecer <mark>mi identidad en Dios</mark> y a ser más consciente de <mark>todas las bendiciones que Dios me ha dado</mark>.', 'Oralia Buendía', oralia],
+  ['La consejería con el pastor Mario ha sido de mucha bendición a mi vida porque es <mark>100% bíblica</mark>; me ha ayudado a <mark>analizar mi corazón</mark>, identificar ídolos y volver a enfocar mi mirada al Señor. He aprendido a <mark>escuchar a Dios antes que a mi corazón</mark>, y eso para un cristiano es hermoso. ♥️', 'Alondra Rojas', alondra],
+  ['Las consejerías bíblicas han sido de <mark>enorme bendición</mark> para mí. Cada sesión me lleva a <mark>meditar en mi corazón y en el carácter de Dios</mark>, y a <mark>poner mi vista en Cristo</mark> y el Evangelio. Recomiendo ampliamente tomar consejería con el pastor Mario.', 'Jonathan Salinas', jonathan],
+  ['Como cristianos, a veces se nos hace difícil expresar lo que sentimos y abrir nuestro corazón. Sin embargo, la consejería con el pastor Mario nos ha enseñado a hacerlo <mark>sin temor a ser juzgados</mark>. A través de este proceso, juntamente con la Palabra de Dios, hemos aprendido <mark>tantas cosas de nosotros mismos</mark> que antes permanecían ocultas. Ha sido un camino de aprendizaje, crecimiento y descubrimiento personal. Todavía seguimos aprendiendo, pero hemos podido notar cambios en nuestra manera de ver y expresar las cosas, individualmente y <mark>en nuestra relación como pareja</mark>. Estamos agradecidos con Dios por la vida del pastor.', 'Norberto y Leybis', norbertoLeybis],
+  ['La consejería bíblica me ha ayudado a <mark>fortalecer mi identidad en Cristo</mark> como hijo de Dios, a <mark>encontrar descanso en sus promesas</mark> y a tener confianza para transitar las estaciones de la vida, sabiendo que Dios tiene cuidado de sus hijos. El pastor Mario me ha animado a <mark>meditar y memorizar versículos</mark> que puedo recordar para poner mi confianza y seguridad en Dios.', 'Diego Salcedo', diego],
+  ['Doy gracias a Dios por la vida del pastor Mario, por su paciencia, su transparencia y amistad. Dios lo ha utilizado grandemente en mi vida para ayudarme a <mark>conocer los tesoros ocultos de mi corazón</mark>, dándome cuenta de que <mark>no estoy graduado de la gracia</mark>, y que entre más conozco mi corazón, <mark>más sed de Dios tengo</mark>.', 'Alonso Morales', alonso],
+  ['Hemos sido muy bendecidos por el Señor a través de la consejería, utilizando al pastor Mario como instrumento para la <mark>restauración en nuestro matrimonio</mark>. Hemos podido aprender que nuestros deseos generalmente están en las cosas equivocadas y que lo único que puede <mark>saciar nuestras vidas</mark> y, por ende, nuestras relaciones, es <mark>Cristo y sólo Cristo</mark>.', 'Andrés y Paola'],
 ];
 
 const jsonLd = [
@@ -143,17 +154,80 @@ const jsonLd = [
     <div class="container">
       <p class="eyebrow">Testimonios</p>
       <h2 style="margin-bottom: 40px;">Lo que otros han experimentado</h2>
-      <div class="grid-3">
-        {testimonials.map(([quote, name]) => (
+      <div class="carousel-wrap">
+      <div class="carousel" id="testimonials" tabindex="0" aria-label="Testimonios">
+        {testimonials.map(([quote, name, photo]) => (
           <figure class="card testimonial">
             <span class="testimonial-mark" aria-hidden="true">“</span>
             <blockquote set:html={quote} />
-            <figcaption><span class="testimonial-avatar" aria-hidden="true">{name.split(' ').map((w) => w[0]).join('')}</span>{name}</figcaption>
+            <figcaption>{photo
+              ? <Image class="testimonial-avatar" src={photo} alt="" width={80} height={80} />
+              : <span class="testimonial-avatar" aria-hidden="true">{name.split(' ').filter((w) => w.length > 1).map((w) => w[0]).join('')}</span>}{name}</figcaption>
           </figure>
         ))}
       </div>
+      </div>
     </div>
   </section>
+  <script>
+    // ponytail: cards are cloned once so the row loops forever: past the originals we jump back by
+    // exactly their width, which looks identical. Glides nonstop; stops while hovered, touched or focused.
+    const track = document.getElementById('testimonials')!;
+    const cards = [...track.children] as HTMLElement[];
+    cards.forEach((card) => {
+      const clone = card.cloneNode(true) as HTMLElement;
+      clone.setAttribute('aria-hidden', 'true');
+      clone.inert = true;
+      track.append(clone);
+    });
+    const step = () => cards[1].offsetLeft - cards[0].offsetLeft;
+    const loop = () => step() * cards.length;
+    let pos = 0;
+    let paused = false;
+    const wrap = track.parentElement!;
+    wrap.addEventListener('pointerenter', () => (paused = true));
+    wrap.addEventListener('pointerleave', () => (paused = false));
+    wrap.addEventListener('focusin', () => (paused = true));
+    wrap.addEventListener('focusout', () => (paused = false));
+    // ponytail: wrap the position so dragging or swiping past either end keeps looping
+    const wrapAround = () => {
+      if (track.scrollLeft >= loop()) track.scrollLeft -= loop();
+      else if (track.scrollLeft <= 0) track.scrollLeft += loop();
+    };
+    track.addEventListener('scroll', wrapAround, { passive: true });
+    // ponytail: drag with the mouse on desktop; phones already swipe natively
+    track.addEventListener('pointerdown', (e) => {
+      if (e.pointerType !== 'mouse' || e.button !== 0) return;
+      let lastX = e.clientX;
+      track.classList.add('dragging');
+      track.setPointerCapture(e.pointerId);
+      const drag = (m: PointerEvent) => {
+        track.scrollLeft -= m.clientX - lastX; // ponytail: relative moves, so wrapping mid-drag doesn't fight it
+        lastX = m.clientX;
+      };
+      const stop = () => {
+        track.classList.remove('dragging');
+        track.removeEventListener('pointermove', drag);
+      };
+      track.addEventListener('pointermove', drag);
+      track.addEventListener('pointerup', stop, { once: true });
+      track.addEventListener('lostpointercapture', stop, { once: true });
+    });
+    const SPEED = 60; // ponytail: pixels per second
+    let last = performance.now();
+    const glide = (now: number) => {
+      const dt = Math.min(now - last, 100) / 1000;
+      last = now;
+      if (Math.abs(track.scrollLeft - pos) > 2) pos = track.scrollLeft; // visitor dragged or swiped
+      if (!paused) {
+        pos += SPEED * dt;
+        if (pos >= loop()) pos -= loop();
+        track.scrollLeft = pos;
+      }
+      requestAnimationFrame(glide);
+    };
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches) requestAnimationFrame(glide);
+  </script>
 
   <section class="section" id="enfoque">
     <div class="container">

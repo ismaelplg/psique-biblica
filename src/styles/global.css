@@ -324,6 +324,7 @@ h1, h2 { font-weight: 700; }
 .testimonial mark { background: none; color: var(--fg); font-weight: 600; font-style: italic; }
 .testimonial figcaption { margin-top: auto; padding-top: var(--gap-md); border-top: 1px solid var(--border); display: flex; align-items: center; gap: 12px; color: var(--fg); font-weight: 700; font-size: 16px; }
 .testimonial-avatar { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--fg); color: var(--surface); font-family: var(--font-mono); font-size: 13px; font-weight: 500; letter-spacing: 0.04em; flex-shrink: 0; }
+img.testimonial-avatar { object-fit: cover; }
 .wide-text { max-width: none; }
 .share-links[hidden] { display: none; }
 .share-links { flex-wrap: wrap; gap: var(--gap-sm); }
@@ -397,3 +398,16 @@ img.portrait { width: 100%; height: auto; max-width: 360px; margin-inline: auto;
 .note strong { color: var(--fg); font-weight: 600; }
 .note-icon { width: 18px; height: 18px; flex-shrink: 0; margin-top: 2px; }
 .family-photo { width: 100%; height: auto; border-radius: var(--radius-lg); }
+
+/* ─── carousel ──────────────────────────────────────────────────── */
+.carousel { display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 2 * var(--gap-lg)) / 3); gap: var(--gap-lg); overflow-x: auto; scrollbar-width: none; padding-bottom: 4px; }
+.carousel::-webkit-scrollbar { display: none; }
+@media (max-width: 920px) { .carousel { grid-auto-columns: 85%; } }
+.carousel-wrap { position: relative; }
+.carousel { cursor: grab; }
+.carousel.dragging { cursor: grabbing; user-select: none; }
+/* ponytail: long testimonials scroll inside their card so every card stays the same height */
+.testimonial blockquote { max-height: 15.5em; overflow-y: auto; padding-right: 6px; }
+/* ponytail: soft fade on both edges so cards don't appear/disappear abruptly */
+.carousel { --fade: 64px; mask-image: linear-gradient(to right, transparent, black var(--fade), black calc(100% - var(--fade)), transparent); }
+@media (max-width: 920px) { .carousel { --fade: 24px; } }
